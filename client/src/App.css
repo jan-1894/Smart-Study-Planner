@@ -287,3 +287,256 @@ body {
     width: 100%;
   }
 }
+
+/* Study Sessions Page */
+
+.sessions-page {
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.sessions-heading,
+.session-list-heading,
+.study-session-top,
+.reminder-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+}
+
+.sessions-heading {
+  margin-bottom: 25px;
+}
+
+.sessions-heading h1 {
+  color: #172554;
+  margin-bottom: 8px;
+}
+
+.sessions-heading p {
+  color: #64748b;
+}
+
+.session-count {
+  background: #e0e7ff;
+  color: #3730a3;
+  padding: 10px 18px;
+  border-radius: 25px;
+  font-weight: 600;
+}
+
+.session-form-card {
+  margin-bottom: 35px;
+}
+
+.session-form-card form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.save-session-btn,
+.cancel-session-btn {
+  padding: 12px;
+  border: none;
+  border-radius: 9px;
+  font-weight: 600;
+  cursor: pointer;
+  margin-top: 10px;
+}
+
+.save-session-btn {
+  background: #2563eb;
+  color: white;
+}
+
+.cancel-session-btn {
+  background: #e2e8f0;
+  color: #334155;
+}
+
+.session-list-heading {
+  margin-bottom: 18px;
+}
+
+.session-list-heading h2 {
+  color: #172554;
+}
+
+.session-list-heading span {
+  color: #64748b;
+}
+
+.session-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.study-session-card {
+  background: white;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  padding: 22px;
+  box-shadow: 0 5px 18px rgba(15, 23, 42, 0.05);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.study-session-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 25px rgba(15, 23, 42, 0.09);
+}
+
+.study-session-top {
+  align-items: flex-start;
+  margin-bottom: 20px;
+}
+
+.study-session-top h2 {
+  color: #172554;
+  font-size: 21px;
+  margin-bottom: 6px;
+}
+
+.session-topic {
+  color: #64748b;
+  font-size: 14px;
+}
+
+.status-badge,
+.reminder-badge {
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.status-badge.pending {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.status-badge.completed,
+.reminder-badge.completed {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.session-details {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  padding: 17px 0;
+  border-top: 1px solid #e2e8f0;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.session-detail {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.session-detail span,
+.reminder-row > span:first-child {
+  color: #64748b;
+  font-size: 13px;
+}
+
+.session-detail strong {
+  color: #1e293b;
+  font-size: 14px;
+}
+
+.reminder-row {
+  margin: 17px 0;
+}
+
+.reminder-badge.upcoming {
+  background: #dbeafe;
+  color: #1d4ed8;
+}
+
+.reminder-badge.overdue {
+  background: #fee2e2;
+  color: #b91c1c;
+}
+
+.reminder-badge.due-now {
+  background: #ffedd5;
+  color: #c2410c;
+}
+
+.session-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin-top: 15px;
+}
+
+.session-actions button {
+  border: none;
+  border-radius: 8px;
+  padding: 10px 13px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.edit-session-btn {
+  background: #e0e7ff;
+  color: #3730a3;
+}
+
+.complete-session-btn {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.delete-session-btn {
+  background: #fee2e2;
+  color: #b91c1c;
+}
+
+.session-actions button:hover,
+.save-session-btn:hover,
+.cancel-session-btn:hover {
+  opacity: 0.85;
+  transform: translateY(-1px);
+}
+
+.empty-sessions {
+  background: white;
+  padding: 35px;
+  text-align: center;
+  border-radius: 15px;
+  color: #64748b;
+}
+
+.empty-sessions h3 {
+  color: #172554;
+  margin-bottom: 8px;
+}
+
+.session-message {
+  color: #dc2626;
+  margin: 15px 0;
+}
+
+@media (max-width: 700px) {
+  .session-list {
+    grid-template-columns: 1fr;
+  }
+
+  .sessions-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .session-actions button {
+    flex: 1 1 auto;
+  }
+}

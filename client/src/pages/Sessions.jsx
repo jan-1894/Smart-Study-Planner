@@ -14,6 +14,7 @@ function Sessions() {
 
   const navigate = useNavigate()
   const token = localStorage.getItem('token')
+  const API_URL = 'https://smart-study-planner-nawu.onrender.com/api/sessions'
 
   useEffect(() => {
     if (!token) {
@@ -25,15 +26,16 @@ function Sessions() {
 
   const fetchSessions = async () => {
     try {
-      const response = await fetch('http://localhost:5000/api/sessions', {
+      const response = await fetch(API_URL, {
         headers: { Authorization: `Bearer ${token}` }
       })
+
       const data = await response.json()
 
       if (response.ok) {
         setSessions(data)
       } else {
-        setMessage(data.message)
+        setMessage(data.message || 'Unable to load sessions.')
       }
     } catch (error) {
       setMessage('Unable to load sessions.')
@@ -62,9 +64,7 @@ function Sessions() {
 
     try {
       const response = await fetch(
-        editingId
-          ? `https://smart-study-planner-nawu.onrender.com/api/sessions/${editingId}`
-          : 'https://smart-study-planner-nawu.onrender.com/api/sessions',
+        editingId ? `${API_URL}/${editingId}` : API_URL,
         {
           method: editingId ? 'PUT' : 'POST',
           headers: {
@@ -82,7 +82,7 @@ function Sessions() {
         resetForm()
         fetchSessions()
       } else {
-        setMessage(data.message)
+        setMessage(data.message || 'Unable to save session.')
       }
     } catch (error) {
       setMessage('Unable to connect to server.')
@@ -101,7 +101,7 @@ function Sessions() {
 
   const handleComplete = async (id) => {
     try {
-      const response = await fetch(`https://smart-study-planner-nawu.onrender.com/api/sessions/${id}`, {
+      const response = await fetch(`${API_URL}/${id}`, {
         method: 'PUT',
         headers: {
           'Content-Type': 'application/json',
@@ -110,8 +110,11 @@ function Sessions() {
         body: JSON.stringify({ status: 'Completed' })
       })
 
-      if (response.ok) fetchSessions()
-      else alert('Unable to update session.')
+      if (response.ok) {
+        fetchSessions()
+      } else {
+        alert('Unable to update session.')
+      }
     } catch (error) {
       alert('Server connection failed.')
     }
@@ -121,7 +124,7 @@ function Sessions() {
     if (!window.confirm('Are you sure you want to delete this session?')) return
 
     try {
-      const response = await fetch(`https://smart-study-planner-nawu.onrender.com/api/sessions/${id}`, {
+      const response = await fetch(`${API_URL}/${id}`, {
         method: 'DELETE',
         headers: { Authorization: `Bearer ${token}` }
       })
@@ -137,101 +140,193 @@ function Sessions() {
     }
   }
 
-  return (
-    <div className="dashboard">
-      <h1>My Study Sessions</h1>
-      <p>Plan and manage your daily study activities.</p>
+  const getReminderStatus = (session) => {
+    if (session.status === 'Completed') return 'Completed'
 
-      <div className="dashboard-card">
+    const reminderDate = new Date(
+      `${session.studyDate.slice(0, 10)}T${session.reminderTime}`
+    )
+
+    const now = new Date()
+
+    if (reminderDate > now) return 'Upcoming'
+
+    const sameMinute =
+      reminderDate.getFullYear() === now.getFullYear() &&
+      reminderDate.getMonth() === now.getMonth() &&
+      reminderDate.getDate() === now.getDate() &&
+      reminderDate.getHours() === now.getHours() &&
+      reminderDate.getMinutes() === now.getMinutes()
+
+    return sameMinute ? 'Due Now' : 'Overdue'
+  }
+
+  return (
+    <div className="dashboard sessions-page">
+
+      <div className="sessions-heading">
+        <div>
+          <h1>My Study Sessions</h1>
+          <p>Plan, track and manage your learning activities.</p>
+        </div>
+
+        <div className="session-count">
+          {sessions.length} Sessions
+        </div>
+      </div>
+
+      <div className="dashboard-card session-form-card">
         <h2>{editingId ? 'Edit Study Session' : 'Add New Session'}</h2>
 
         <form onSubmit={handleSubmit}>
           <label>Subject</label>
-          <input type="text" value={subject}
-            onChange={(e) => setSubject(e.target.value)} required />
+          <input
+            type="text"
+            placeholder="Enter subject"
+            value={subject}
+            onChange={(e) => setSubject(e.target.value)}
+            required
+          />
 
           <label>Topic</label>
-          <input type="text" value={topic}
-            onChange={(e) => setTopic(e.target.value)} required />
+          <input
+            type="text"
+            placeholder="Enter topic"
+            value={topic}
+            onChange={(e) => setTopic(e.target.value)}
+            required
+          />
 
           <label>Study Date</label>
-          <input type="date" value={studyDate}
-            onChange={(e) => setStudyDate(e.target.value)} required />
+          <input
+            type="date"
+            value={studyDate}
+            onChange={(e) => setStudyDate(e.target.value)}
+            required
+          />
 
           <label>Duration (Minutes)</label>
-          <input type="number" min="1" value={duration}
-            onChange={(e) => setDuration(e.target.value)} required />
+          <input
+            type="number"
+            min="1"
+            placeholder="Enter duration"
+            value={duration}
+            onChange={(e) => setDuration(e.target.value)}
+            required
+          />
 
           <label>Reminder Time</label>
-          <input type="time" value={reminderTime}
-            onChange={(e) => setReminderTime(e.target.value)} required />
+          <input
+            type="time"
+            value={reminderTime}
+            onChange={(e) => setReminderTime(e.target.value)}
+            required
+          />
 
-          <button type="submit">
-            {editingId ? 'Update Session' : 'Save Session'}
+          <button type="submit" className="save-session-btn">
+            {editingId ? 'Update Session' : '+ Save Session'}
           </button>
 
           {editingId && (
-            <button type="button" onClick={resetForm}>
+            <button
+              type="button"
+              className="cancel-session-btn"
+              onClick={resetForm}
+            >
               Cancel Edit
             </button>
           )}
         </form>
       </div>
 
-      {message && <p>{message}</p>}
+      {message && <p className="session-message">{message}</p>}
 
-      <h2 style={{ marginTop: '35px', marginBottom: '20px' }}>
-        Your Study Sessions ({sessions.length})
-      </h2>
+      <div className="session-list-heading">
+        <h2>Your Study Sessions</h2>
+        <span>{sessions.length} total</span>
+      </div>
 
       {sessions.length === 0 ? (
-        <div className="dashboard-card">No sessions added yet.</div>
+        <div className="empty-sessions">
+          <h3>No study sessions yet</h3>
+          <p>Add your first study session to get started!</p>
+        </div>
       ) : (
-        sessions.map((session) => (
-          <div className="dashboard-card" key={session._id}
-            style={{ marginBottom: '15px' }}>
-            <h2>{session.subject}</h2>
-            <p>Topic: {session.topic}</p>
-            <p>Date: {session.studyDate.slice(0, 10)}</p>
-            <p>Duration: {session.duration} minutes</p>
-            <p>Reminder: {session.reminderTime}</p>
-            <p>
-  Status: {session.status}
-</p>
+        <div className="session-list">
+          {sessions.map((session) => {
+            const reminderStatus = getReminderStatus(session)
 
-<p>
-  Reminder Status: {
-    session.status === 'Completed'
-      ? 'Completed'
-      : new Date(
-          `${session.studyDate.slice(0, 10)}T${session.reminderTime}`
-        ) < new Date()
-        ? 'Overdue'
-        : new Date(
-            `${session.studyDate.slice(0, 10)}T${session.reminderTime}`
-          ) <= new Date()
-          ? 'Due Now'
-          : 'Upcoming'
-  }
-</p>
+            return (
+              <div className="study-session-card" key={session._id}>
 
-            <button onClick={() => handleEdit(session)}>
-              Edit
-            </button>
+                <div className="study-session-top">
+                  <div>
+                    <h2>{session.subject}</h2>
+                    <p className="session-topic">{session.topic}</p>
+                  </div>
 
-            {session.status === 'Pending' && (
-              <button onClick={() => handleComplete(session._id)}>
-                Mark as Completed
-              </button>
-            )}
+                  <span className={`status-badge ${
+                    session.status === 'Completed' ? 'completed' : 'pending'
+                  }`}>
+                    {session.status}
+                  </span>
+                </div>
 
-            <button
-              onClick={() => handleDelete(session._id)}
-              style={{ marginTop: '10px', background: '#dc3545' }}>
-              Delete
-            </button>
-          </div>
-        ))
+                <div className="session-details">
+                  <div className="session-detail">
+                    <span>📅 Date</span>
+                    <strong>{session.studyDate.slice(0, 10)}</strong>
+                  </div>
+
+                  <div className="session-detail">
+                    <span>⏱ Duration</span>
+                    <strong>{session.duration} minutes</strong>
+                  </div>
+
+                  <div className="session-detail">
+                    <span>🔔 Reminder</span>
+                    <strong>{session.reminderTime}</strong>
+                  </div>
+                </div>
+
+                <div className="reminder-row">
+                  <span>Reminder Status</span>
+                  <span className={`reminder-badge ${
+                    reminderStatus.toLowerCase().replace(' ', '-')
+                  }`}>
+                    {reminderStatus}
+                  </span>
+                </div>
+
+                <div className="session-actions">
+                  <button
+                    className="edit-session-btn"
+                    onClick={() => handleEdit(session)}
+                  >
+                    ✎ Edit
+                  </button>
+
+                  {session.status === 'Pending' && (
+                    <button
+                      className="complete-session-btn"
+                      onClick={() => handleComplete(session._id)}
+                    >
+                      ✓ Mark as Completed
+                    </button>
+                  )}
+
+                  <button
+                    className="delete-session-btn"
+                    onClick={() => handleDelete(session._id)}
+                  >
+                    🗑 Delete
+                  </button>
+                </div>
+
+              </div>
+            )
+          })}
+        </div>
       )}
     </div>
   )
