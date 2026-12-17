@@ -63,8 +63,8 @@ function Sessions() {
     try {
       const response = await fetch(
         editingId
-          ? `http://localhost:5000/api/sessions/${editingId}`
-          : 'http://localhost:5000/api/sessions',
+          ? `https://smart-study-planner-nawu.onrender.com/api/sessions/${editingId}`
+          : 'https://smart-study-planner-nawu.onrender.com/api/sessions',
         {
           method: editingId ? 'PUT' : 'POST',
           headers: {
@@ -101,7 +101,7 @@ function Sessions() {
 
   const handleComplete = async (id) => {
     try {
-      const response = await fetch(`http://localhost:5000/api/sessions/${id}`, {
+      const response = await fetch(`https://smart-study-planner-nawu.onrender.com/api/sessions/${id}`, {
         method: 'PUT',
         headers: {
           'Content-Type': 'application/json',
@@ -121,7 +121,7 @@ function Sessions() {
     if (!window.confirm('Are you sure you want to delete this session?')) return
 
     try {
-      const response = await fetch(`http://localhost:5000/api/sessions/${id}`, {
+      const response = await fetch(`https://smart-study-planner-nawu.onrender.com/api/sessions/${id}`, {
         method: 'DELETE',
         headers: { Authorization: `Bearer ${token}` }
       })

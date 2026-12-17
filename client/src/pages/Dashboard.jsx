@@ -20,7 +20,7 @@ function Dashboard() {
 
     const fetchSessions = async () => {
       try {
-        const response = await fetch('http://localhost:5000/api/sessions', {
+        const response = await fetch('https://smart-study-planner-nawu.onrender.com/', {
           headers: {
             Authorization: `Bearer ${token}`
           }
@@ -74,12 +74,20 @@ function Dashboard() {
 
   return (
     <div className="dashboard">
-      <h1>Welcome, {user?.name || 'Student'}!</h1>
-      <p>Plan your studies. Track your progress. Achieve your goals.</p>
 
-      <button onClick={handleLogout}>Logout</button>
+      <div className="dashboard-header">
+        <div>
+          <h1>Welcome, {user?.name || 'Student'}!</h1>
+          <p>Plan your studies. Track your progress. Achieve your goals.</p>
+        </div>
+
+        <button className="logout-btn" onClick={handleLogout}>
+          ↪ Logout
+        </button>
+      </div>
 
       <div className="dashboard-cards">
+
         <div className="dashboard-card">
           <h3>Today's Sessions</h3>
           <h2>{todaySessions.length}</h2>
@@ -99,11 +107,18 @@ function Dashboard() {
           <h3>Study Minutes</h3>
           <h2>{studyMinutes}</h2>
         </div>
+
       </div>
 
-      <button onClick={() => navigate('/sessions')}>
-        Add Study Session
-      </button>
+      <div className="dashboard-actions">
+        <button
+          className="add-session-btn"
+          onClick={() => navigate('/sessions')}
+        >
+          + Add Study Session
+        </button>
+      </div>
+
     </div>
   )
 }
