@@ -1,0 +1,220 @@
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: #f3f5fb;
+}
+
+.login-page {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  background: linear-gradient(135deg, #101b3d, #354b91);
+}
+
+.login-card {
+  width: 100%;
+  max-width: 430px;
+  padding: 40px;
+  background: white;
+  border-radius: 18px;
+  box-shadow: 0 15px 45px rgba(0, 0, 0, 0.2);
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 35px;
+  color: #182957;
+}
+
+.logo span {
+  background: #394f9c;
+  color: white;
+  padding: 12px;
+  border-radius: 10px;
+  font-weight: bold;
+}
+
+.logo h2 {
+  font-size: 21px;
+}
+
+.login-card h1 {
+  color: #182957;
+  font-size: 28px;
+  margin-bottom: 10px;
+}
+
+.subtitle {
+  color: #777;
+  margin-bottom: 30px;
+  font-size: 14px;
+}
+
+.login-card form {
+  display: flex;
+  flex-direction: column;
+}
+
+.login-card label {
+  color: #27365e;
+  font-weight: bold;
+  margin-bottom: 8px;
+  font-size: 14px;
+}
+
+.login-card input {
+  padding: 14px;
+  border: 1px solid #d9deeb;
+  border-radius: 8px;
+  margin-bottom: 22px;
+  font-size: 14px;
+  outline: none;
+}
+
+.login-card input:focus {
+  border-color: #394f9c;
+}
+
+.login-card button {
+  padding: 14px;
+  background: #394f9c;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.login-card button:hover {
+  background: #263b80;
+}
+
+.signup-text {
+  text-align: center;
+  margin-top: 25px;
+  color: #777;
+  font-size: 14px;
+}
+
+.signup-text a {
+  color: #394f9c;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+/* Dashboard */
+
+.dashboard {
+  min-height: 100vh;
+  padding: 50px;
+  background: #f3f5fb;
+  color: #182957;
+}
+
+.dashboard h1 {
+  font-size: 30px;
+  margin-bottom: 12px;
+}
+
+.dashboard > p {
+  color: #777;
+  margin-bottom: 35px;
+}
+
+.dashboard-cards {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 22px;
+  margin-top: 30px;
+}
+
+.dashboard-card {
+  background: white;
+  padding: 28px;
+  border-radius: 14px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+  border: 1px solid #e5e9f2;
+}
+
+.dashboard-card h3 {
+  color: #777;
+  font-size: 15px;
+  margin-bottom: 18px;
+}
+
+.dashboard-card h2 {
+  color: #394f9c;
+  font-size: 32px;
+}
+
+@media (max-width: 768px) {
+  .dashboard {
+    padding: 25px;
+  }
+
+  .dashboard-cards {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 480px) {
+  .dashboard-cards {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Add Session Form */
+
+.dashboard-card form {
+  display: flex;
+  flex-direction: column;
+  max-width: 600px;
+  margin-top: 25px;
+}
+
+.dashboard-card form label {
+  color: #27365e;
+  font-weight: bold;
+  font-size: 14px;
+  margin-bottom: 8px;
+}
+
+.dashboard-card form input {
+  width: 100%;
+  padding: 13px;
+  border: 1px solid #d9deeb;
+  border-radius: 8px;
+  margin-bottom: 20px;
+  font-size: 14px;
+  outline: none;
+}
+
+.dashboard-card form input:focus {
+  border-color: #394f9c;
+}
+
+.dashboard-card form button {
+  padding: 14px;
+  background: #394f9c;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.dashboard-card form button:hover {
+  background: #263b80;
+}
